@@ -38,7 +38,7 @@ class MoisesDBTrack:
                 parsed_tracks[track["trackType"]].append(track.get("has_bleed", False))
                 
             if bleeds[stem_name]:
-                for track_type, tracks in bleeds.items():
+                for track_type, tracks in parsed_tracks.items():
                     bleeds[stem_name].setdefault(track_type, []).extend(tracks)
             else:
                 bleeds[stem_name].update(parsed_tracks)
