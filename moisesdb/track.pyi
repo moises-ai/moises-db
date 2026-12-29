@@ -18,7 +18,7 @@ class _SourceMetadata(TypedDict):
     id: str
     extension: str
     trackType: str
-    has_bleed: NotRequired[bool]
+    has_bleed: NotRequired[bool | None]
 
 @type_check_only
 class _StemMetadata(TypedDict):
@@ -50,9 +50,9 @@ class MoisesDBTrack:
     name: str
     genre: str
     sources: dict[str, dict[str, list[str]]]
-    bleedings: dict[str, dict[str, list[bool]]]
+    bleedings: dict[str, dict[str, list[bool | None]]]
     def __init__(self, provider: str, track_id: str, data_path: str | PathLike[Any] = ..., sample_rate: int = 44100) -> None: ...
-    def _parse_bleeding(self, stems: list[_StemMetadata]) -> dict[str, dict[str, list[bool]]]: ...
+    def _parse_bleeding(self, stems: list[_StemMetadata]) -> dict[str, dict[str, list[bool | None]]]: ...
     def _parse_sources(self, stems: list[_StemMetadata]) -> dict[str, dict[str, list[str]]]: ...
     def stem_sources(self, stem: str) -> dict[str, list[_SourceAudio]]: ...
     def stem_sources_mixture(self, stem: str) -> dict[str, NDArray[floating[Any]]]: ...
